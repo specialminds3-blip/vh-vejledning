@@ -281,9 +281,17 @@ if (!grid.children.length) {
 
     message.className = 'empty-message';
 
-    message.textContent = 'Ingen opgaver endnu';
-
-    grid.append(message);
+message.innerHTML = `
+    Ingen opgaver endnu
+    <div style="
+        font-size: clamp(14px, 3vw, 20px);
+        font-weight: 400;
+        opacity: 0.8;
+        margin-top: 16px;
+    ">
+        Tryk 3 gange på logoet øverst til højre for at oprette opgaver
+    </div>
+`;
 
 }
 
