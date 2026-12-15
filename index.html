@@ -93,6 +93,14 @@ dialog::backdrop {
     font-weight: 500;
     padding: 60px 10px;
 }
+
+.empty-instruction {
+    font-size: clamp(14px, 3vw, 20px);
+    font-weight: 400;
+    opacity: 0.8;
+    margin-top: 16px;
+    line-height: 1.5;
+}
 </style>
 
 <link rel="stylesheet" href="vh-theme.css">
@@ -275,23 +283,23 @@ for (const t of catalog.filter(t => selectedTasks.includes(t.id))) {
 
 }
 
+// Vis vejledning, hvis der ikke er nogen opgaver
+
 if (!grid.children.length) {
 
     const message = document.createElement('div');
 
     message.className = 'empty-message';
 
-message.innerHTML = `
-    Ingen opgaver endnu
-    <div style="
-        font-size: clamp(14px, 3vw, 20px);
-        font-weight: 400;
-        opacity: 0.8;
-        margin-top: 16px;
-    ">
-        Tryk 3 gange på logoet øverst til højre for at oprette opgaver
-    </div>
-`;
+    message.innerHTML = `
+        Ingen opgaver endnu
+
+        <div class="empty-instruction">
+            Tryk 3 gange på logoet øverst til højre for at oprette opgaver
+        </div>
+    `;
+
+    grid.append(message);
 
 }
 
